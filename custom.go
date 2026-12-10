@@ -232,6 +232,15 @@ const (
 	ProxyMetricDestinationIO = "proxy.destination.io"
 )
 
+// Browsers Unbounded (broflake)
+const (
+	// BroflakeDonorCountryKey is the ISO 3166-1 alpha-2 country of the
+	// volunteer relaying a Browsers Unbounded session, geolocated by the
+	// egress. The censored client's own country stays on
+	// GeoCountryISOCodeKey.
+	BroflakeDonorCountryKey attribute.Key = "broflake.donor_country"
+)
+
 // Datacap — metric names
 const (
 	// DatacapMetricAllotmentCrossed counts allotments reaching a
