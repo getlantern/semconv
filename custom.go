@@ -315,6 +315,38 @@ const (
 	GrantIndicatorKey attribute.Key = "grant.indicator" // number only (e.g. "2.3", "1.1")
 )
 
+// Payments: one span per payment state change. Only limited transaction
+// information belongs here: never a user, device, or customer ID, a purchase
+// token, or a raw provider transaction ID. The buyer's country uses
+// GeoCountryISOCodeKey, the app ClientPlatformKey and ClientVersionKey.
+const (
+	PaymentSpan = "payment"
+
+	// PaymentKindKey is the state change: "sale", "refund", "dispute",
+	// "cancel" or "expire".
+	PaymentKindKey attribute.Key = "payment.kind"
+	// PaymentProviderKey is who took the payment, e.g. "stripe", "apple",
+	// "googleplay", "shepherd", "reseller-code".
+	PaymentProviderKey attribute.Key = "payment.provider"
+	// PaymentPlanIDKey is the Pro plan, e.g. "1y-usd-10".
+	PaymentPlanIDKey attribute.Key = "payment.plan_id"
+	// PaymentRenewalKey is whether a sale renews an existing subscription.
+	PaymentRenewalKey attribute.Key = "payment.renewal"
+	// PaymentAmountMinorKey is the amount in hundredths of PaymentCurrencyKey's
+	// unit, whatever the currency's own minor unit.
+	PaymentAmountMinorKey attribute.Key = "payment.amount_minor"
+	// PaymentCurrencyKey is a lower-case ISO 4217 code, e.g. "usd".
+	PaymentCurrencyKey attribute.Key = "payment.currency"
+	// PaymentUSDCentsKey is the plan's US dollar price in cents.
+	PaymentUSDCentsKey attribute.Key = "payment.usd_cents"
+	// PaymentEnvironmentKey is the store's "Production" or "Sandbox", which a
+	// test purchase can carry in any deployment environment.
+	PaymentEnvironmentKey attribute.Key = "payment.environment"
+	// PaymentRefFingerprintKey is the first 16 hex digits of the SHA-256 of
+	// the provider's transaction, invoice, refund or dispute ID, for dedup.
+	PaymentRefFingerprintKey attribute.Key = "payment.ref_fingerprint"
+)
+
 // Process crashes (a Go runtime crash dump reported on the next start). The
 // crash site uses the standard Code* and Exception* keys; these cover what
 // OTel has no key for.
